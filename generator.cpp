@@ -12,7 +12,6 @@
 #endif
 
 
-//число выдает встроенный генератор линукс. ОН использует данные от устройств компбютера а программая проуечает число через /dev/urandom
 // Получаем случайный байт от операционной системы
 unsigned char randomByte() {
     unsigned char value; // Сюда запишется случайный байт
@@ -20,18 +19,18 @@ unsigned char randomByte() {
 #ifdef _WIN32 // Ветка для Windows
     // Записываем один байт от системного генератора Windows в value
     if (BCryptGenRandom(nullptr, &value, 1, BCRYPT_USE_SYSTEM_PREFERRED_RNG) != 0) {
-        throw std::runtime_error("Random generator failed"); // Получить байт не удалось
+        throw std::runtime_error("Random generator failed"); 
     }
 #else // Ветка для Linux и WSL
     std::ifstream source("/dev/urandom", std::ios::binary); // Открываем источник случайных байтов
 
     // Читаем один байт в value, передавая его адрес как char*
     if (!source.read(reinterpret_cast<char*>(&value), 1)) {
-        throw std::runtime_error("Random generator failed"); // Прочитать байт не удалось
+        throw std::runtime_error("Random generator failed");
     }
-#endif // Конец выбора ветки
+#endif 
 
-    return value; // Возвращаем случайный байт
+    return value; 
 }
 
 // Генерация подходящего пароля
