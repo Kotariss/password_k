@@ -4,7 +4,8 @@
 #include <vector>
 
 // Все результаты проверки в одной структуре
-struct PasswordResult {
+class PasswordResult {
+public:
     int score = 0;
     bool supported = true;
     bool lower = false;
