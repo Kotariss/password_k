@@ -63,7 +63,7 @@ bool repeatedBlock(const std::string& text) {
         for (std::size_t i = size; i < text.size(); ++i) { // Проверяем символы после первого блока
             if (text[i] != text[i % size]) { // Сравниваем с нужной позицией первого блока
                 repeats = false; // Несовпадение: блок не подходит
-                break; // Прекращаем проверку этого размера
+                break; 
             }
         }
         if (repeats) return true; // Все совпали: повтор найден
