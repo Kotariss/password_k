@@ -4,8 +4,6 @@
 
 namespace {
 
-// Вспомогательные функции проверки пароля
-
 // Проверяем допустимость и типы символов
 bool checkCharacters(const std::string& password, PasswordResult& result) {
     for (unsigned char c : password) { // Проверяем каждый символ
@@ -70,7 +68,7 @@ bool repeatedBlock(const std::string& text) {
         }
         if (repeats) return true; // Все совпали: повтор найден
     }
-    return false; // Подходящего блока нет
+    return false;
 }
 
 // Ищем три одинаковых соседних символа
@@ -95,7 +93,7 @@ bool hasSequence(const std::string& text) {
             std::reverse(row.begin(), row.end()); // Разворачиваем образец для обратного поиска
         }
     }
-    return false; // Последовательности не найдены
+    return false; 
 }
 
 // Подсчитываем баллы и применяем ограничения
